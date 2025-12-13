@@ -54,7 +54,7 @@ function analyzeStackFrames(threadId) {
     for (const id of stackFrame.getLocalObjectsIds()) {
       const object = snapshot.getObject(id);
 
-      if (object.getClazz().getName() === "LeakDemo$ScriptRunner") {
+      if (object.getClazz().getName() === "thesis.memoryleak.LeakDemo$ScriptRunner") {
         const scriptId = resolveAsString(object, "scriptId");
 
         if (scriptId != null) {
@@ -79,7 +79,7 @@ function analyzeOutgoingReferences(threadId) {
   const outgoingReferences = threadObj.getOutboundReferences();
 
   for (const ref of outgoingReferences) {
-    if (ref.getObject().getClazz().getName() === "LeakDemo$LeakTask") {
+    if (ref.getObject().getClazz().getName() === "thesis.memoryleak.LeakDemo$LeakTask") {
       const leakTask = ref.getObject();
       return resolveAsString(leakTask, "company.name");
     }
